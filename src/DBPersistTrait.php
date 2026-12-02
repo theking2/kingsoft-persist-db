@@ -572,15 +572,9 @@ trait DBPersistTrait
 							break;
 						case '*':
 							$operator = 'like';
-							break; // the reason why the operands are swapped
-						case '<':
-							$operator = '>';
-							break; // the operands are swapped!
-						case '>':
-							$operator = '<';
-							break; // the operands are swapped!
+							break;
 						default:
-							break; // we take the operator as it is for all other cases
+							break; // = < > & | ^ are used as they are: `field` <op> :value
 					}
 
 					$where[] = "`$fieldname` $operator :$fieldname";

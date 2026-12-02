@@ -168,6 +168,19 @@ We have turened a normal PHP object in a CRUD object in this way. Yaj!
 
 Searching is also possible be setting a where and order with a static `findall` which gets a `Generator` interface to use with foreach. A `findFirst`, `fineNext`, can be used in an `Iterator` context using the `Persist\IteratorTrait`. The object itself is a generater and can be used in a `yield` loop. 
 
+The where array maps field names to values. The first character of a value selects the operator, with the field on the left (`'age' => '<30'` gives `age < 30`):
+
+| Value | SQL |
+|---|---|
+| `=30` or `30` | `` `field` = 30 `` |
+| `!30` | `` `field` <> 30 `` |
+| `<30` / `>30` | `` `field` < 30 `` / `` `field` > 30 `` |
+| `*bo%` | `` `field` like 'bo%' `` |
+| `&4` / `\|4` / `^4` | bitwise and / or / xor |
+| `~1,2,3` | `` `field` IN (1, 2, 3) `` |
+
+Before 2.15.0 `<` and `>` were reversed (`'<30'` gave `age > 30`).
+
 # Services
 
  * `Persist\Base::createFromArray()` creates a record from an array representation
